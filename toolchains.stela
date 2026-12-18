@@ -1,0 +1,59 @@
+schemaVer := 1
+toolchains := {
+    def
+        name := "byeol-0.2.12-release-arm64-macos"
+        ver := 0.2.12
+        channel := "release"
+        arch := "arm64"
+        os := "macos"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.12/byeol-0.2.12-release-arm64-macos.zip"
+        sha256 := "128f227a977190bdfa86356b03a3c66647c7d35197d1e14b97bbc609f7cda053"
+    def
+        name := "byeol-0.2.12-release-x64-linux"
+        ver := 0.2.12
+        channel := "release"
+        arch := "x64"
+        os := "linux"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.12/byeol-0.2.12-release-x64-linux.zip"
+        sha256 := "fc605f90e7190e6e166366eb23ab788392ac347bb7bf42f7bbe0fc5ed2e2e8b3"
+    def
+        name := "byeol-0.2.12-release-x64-win"
+        ver := 0.2.12
+        channel := "release"
+        arch := "x64"
+        os := "win"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.12/byeol-0.2.12-release-x64-win.zip"
+        sha256 := "bee7bd8bab1c03bbe03475b8e93f3610ebef962b4dc454de6f083329d585c50d"
+    def
+        name := "byeol-0.2.13-release-arm64-linux"
+        ver := 0.2.13
+        channel := "release"
+        arch := "arm64"
+        os := "linux"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.13/byeol-0.2.13-release-arm64-linux.zip"
+        sha256 := "b35d6364f2837e75e6dceccd9545059b94017e02be80b0a3d2465b4b520244ec"
+    def
+        name := "byeol-0.2.13-release-arm64-macos"
+        ver := 0.2.13
+        channel := "release"
+        arch := "arm64"
+        os := "macos"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.13/byeol-0.2.13-release-arm64-macos.zip"
+        sha256 := "7c58be6153fce3906f0dcd6014a7d4834792c04543bb09d239e61195c7a1ed13"
+    def
+        name := "byeol-0.2.13-release-x64-linux"
+        ver := 0.2.13
+        channel := "release"
+        arch := "x64"
+        os := "linux"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.13/byeol-0.2.13-release-x64-linux.zip"
+        sha256 := "67ad4bb772a1f5b9cca1f851007eac92efbca8af0f86292b345fb750eb1bbb2f"
+    def
+        name := "byeol-0.2.13-release-x64-win"
+        ver := 0.2.13
+        channel := "release"
+        arch := "x64"
+        os := "win"
+        url := "https://github.com/byeolang/byeol/releases/download/v0.2.13/byeol-0.2.13-release-x64-win.zip"
+        sha256 := "1a70dcc47c2a82506f06b1efad67ce31a42b4135e2329357d05a09fe50c01d47"
+}
