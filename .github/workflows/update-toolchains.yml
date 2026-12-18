@@ -1,0 +1,51 @@
+name: update toolchains
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-toolchains
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: test the updater
+      run: python3 -m unittest discover -s test
+
+    - name: look for new toolchains
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        python3 tools/updateToolchains.py --report "$RUNNER_TEMP/report.md"
+        cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+    # merging the pull request is what publishes the toolchains to every launcher.
+    - name: open or update the pull request
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if [ -z "$(git status --porcelain -- toolchains.stela)" ]; then
+          echo "no new toolchains."
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git switch -C bot/toolchains
+        git add toolchains.stela
+        git commit -q -m "feat: list new byeol toolchains"
+        git push -q -f origin bot/toolchains
+        if [ "$(gh pr view bot/toolchains --json state --jq .state 2>/dev/null)" = OPEN ]; then
+          gh pr edit bot/toolchains --body-file "$RUNNER_TEMP/report.md"
+        else
+          gh pr create --base main --head bot/toolchains \
+            --title "feat: list new byeol toolchains" --body-file "$RUNNER_TEMP/report.md"
+        fi
