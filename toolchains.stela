@@ -1,21 +1,13 @@
 schemaVer := 1
 toolchains := {
     def
-        name := "byeol-0.2.12-release-arm64-macos"
-        ver := 0.2.12
-        channel := "release"
-        arch := "arm64"
-        os := "macos"
-        url := "https://github.com/byeolang/byeol/releases/download/v0.2.12/byeol-0.2.12-release-arm64-macos.zip"
-        sha256 := "128f227a977190bdfa86356b03a3c66647c7d35197d1e14b97bbc609f7cda053"
-    def
         name := "byeol-0.2.12-release-x64-linux"
         ver := 0.2.12
         channel := "release"
         arch := "x64"
         os := "linux"
         url := "https://github.com/byeolang/byeol/releases/download/v0.2.12/byeol-0.2.12-release-x64-linux.zip"
-        sha256 := "fc605f90e7190e6e166366eb23ab788392ac347bb7bf42f7bbe0fc5ed2e2e8b3"
+        sha256 := "0af6b986e986398180ba545dcc354c3867bc1cfd89177e20e5de191c9b9b0c15"
     def
         name := "byeol-0.2.12-release-x64-win"
         ver := 0.2.12
