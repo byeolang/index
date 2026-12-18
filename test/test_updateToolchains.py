@@ -84,6 +84,13 @@ class updateToolchainsTest(unittest.TestCase):
         self.assertIn("arch", why["byeol-0.2.13-release-x64-macos.zip"])
         self.assertIn("differs from github", why[n + ".zip"])
 
+    def test_acceptsCrlfManifests(self):
+        n = "byeol-0.2.13-release-x64-win"
+        a = self.makeZip(n, {f"{n}/toolchain.stela": manifest("0.2.13", "x64", "win").replace("\n", "\r\n")})
+        entries, skipped = self.collect([{"assets": [a]}])
+        self.assertEqual(skipped, [])
+        self.assertEqual([e["name"] for e in entries], [n])
+
     def test_acceptsAssetsWithoutDigest(self):
         a = self.makeZip("byeol-0.2.13-release-x64-linux")
         a["digest"] = None

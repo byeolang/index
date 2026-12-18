@@ -60,7 +60,8 @@ def checkZip(path, name, ver, arch, os_):
             if tops != {name}:
                 return f"top folders are {sorted(tops)}, not only {name}"
             try:
-                manifest = z.read(f"{name}/toolchain.stela").decode()
+                # zips built on windows check out the template with crlf; the launcher reads both.
+                manifest = z.read(f"{name}/toolchain.stela").decode().replace("\r\n", "\n")
             except KeyError:
                 return "no toolchain.stela"
     except zipfile.BadZipFile:
